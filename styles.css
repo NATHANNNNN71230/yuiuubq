@@ -1,0 +1,629 @@
+/* Palette de couleurs raffinée inspirée du café et des tons naturels */
+:root {
+  /* Palette revisitée : tonalités espresso, terracotta et crème pour un look haut de gamme */
+  --dark: #2d1b14;        /* brun profond */
+  --primary: #b0562b;     /* terracotta riche pour les accents */
+  --secondary: #d8b08c;   /* beige doré pour les éléments secondaires */
+  --background: #f5ebe0;  /* crème douce pour les arrières‑plans */
+  --light: #ffffff;       /* blanc pour le contraste */
+  --text-dark: #3b2a24;   /* brun foncé pour le texte */
+  --text-light: #fdfcfb;  /* blanc cassé pour textes sur fond sombre */
+
+  /* Alias pour compatibilité avec les anciennes variables.  
+   * Ces variables sont référencées dans certaines règles ci‑dessous.
+   * On les mappe vers notre palette afin d’éviter les erreurs de rendu.
+   */
+  --terracotta: var(--primary);
+  --accent: var(--secondary);
+  --cream: var(--background);
+  --beige: var(--secondary);
+}
+
+/* Réinitialisation de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: var(--text-dark);
+  background-color: var(--background);
+  line-height: 1.6;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Conteneur principal */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Navigation */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(45, 27, 20, 0.8);
+  backdrop-filter: blur(4px);
+  color: var(--text-light);
+  z-index: 100;
+  transition: background 0.3s ease;
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.brand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.4rem;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.site-nav a {
+  color: var(--text-light);
+  position: relative;
+  padding-bottom: 0.2rem;
+  transition: color 0.3s ease;
+}
+.site-nav a.active {
+  color: var(--primary);
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+.site-nav a:hover::after,
+.site-nav a:focus::after {
+  width: 100%;
+}
+.nav-btn {
+  background-color: var(--primary);
+  color: var(--light);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+.nav-btn:hover,
+.nav-btn:focus {
+  background-color: var(--secondary);
+}
+
+/* Boutons génériques */
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--light);
+  padding: 0.8rem 1.6rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn:hover,
+.btn:focus {
+  background-color: var(--secondary);
+  color: var(--dark);
+}
+.btn.small {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* Hero section */
+/* Hero section */
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Motif tourbillonnant en fond */
+.swirl-hero {
+  background-image: url('images/swirl.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: var(--light);
+  max-width: 900px;
+  padding: 3rem;
+}
+.hero-content .subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+.hero-content h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: var(--light);
+}
+.hero-cta {
+  background-color: var(--secondary);
+  color: var(--dark);
+  font-weight: 600;
+  border-radius: 30px;
+}
+.hero-cta.large {
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+}
+
+/* Sections génériques */
+section {
+  padding: 6rem 0;
+  position: relative;
+}
+.section-wrapper {
+  text-align: center;
+}
+.section-title {
+  font-family: 'Lora', serif;
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+.section-text {
+  font-size: 1rem;
+  margin-bottom: 3rem;
+  color: var(--dark);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Drinks cards */
+/* Menu section */
+.menu-section {
+  background-color: var(--background);
+}
+.menu-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.filter-btn {
+  background-color: var(--dark);
+  color: var(--text-light);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.filter-btn:hover,
+.filter-btn:focus {
+  background-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+.filter-btn.active {
+  background-color: var(--primary);
+  color: var(--light);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+.menu-card {
+  background-color: var(--light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+.menu-card:hover,
+.menu-card:focus-within {
+  transform: translateY(-6px);
+}
+.menu-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.menu-card-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.menu-card-body h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.4rem;
+  color: var(--dark);
+}
+.menu-card-body p {
+  font-size: 0.9rem;
+  color: var(--dark);
+  flex-grow: 1;
+}
+.menu-card-body .price {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+/* Deal and newsletter */
+.deal-news {
+  background-color: var(--dark);
+  color: var(--text-light);
+  /* Création d’un bord diagonal en haut et en bas pour une transition dynamique */
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+}
+.deal-news .section-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+  text-align: left;
+}
+.deal-box,
+.newsletter-box {
+  background-color: var(--light);
+  color: var(--dark);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.deal-box h2,
+.newsletter-box h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+.deal-box p,
+.newsletter-box p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.deal-box img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+.newsletter-box form {
+  display: flex;
+  gap: 0.5rem;
+}
+.newsletter-box input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  font-family: inherit;
+}
+.newsletter-box button {
+  flex-shrink: 0;
+}
+
+/* About section */
+.about {
+  background-color: var(--beige);
+}
+
+/* History (timeline) */
+.history {
+  background-color: var(--cream);
+}
+.timeline {
+  position: relative;
+  margin-top: 3rem;
+  padding-left: 2rem;
+  border-left: 2px solid var(--terracotta);
+}
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.timeline-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+.timeline-content {
+  max-width: 700px;
+}
+.timeline-content h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.3rem;
+  color: var(--dark);
+}
+.timeline-content p {
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+.about-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+  text-align: left;
+}
+.about-text {
+  flex: 1 1 300px;
+}
+.about-text h2 {
+  font-family: 'Lora', serif;
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--dark);
+}
+.about-text p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.about-image {
+  flex: 1 1 300px;
+}
+.about-image img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Gallery section */
+.gallery {
+  background-color: var(--cream);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.gallery-grid div {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-grid div:hover img,
+.gallery-grid div:focus img {
+  transform: scale(1.05);
+}
+
+/* Hours section */
+.hours {
+  background-color: var(--beige);
+}
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+}
+.hours-table th,
+.hours-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.hours-table thead {
+  background-color: var(--terracotta);
+  color: var(--light);
+}
+.hours-table tbody tr:nth-child(even) {
+  background-color: rgba(0,0,0,0.03);
+}
+
+/* Contact section */
+.contact {
+  background-color: var(--cream);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  text-align: left;
+}
+.contact-info h2 {
+  font-family: 'Lora', serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+.contact-info p {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+.contact-info i {
+  margin-right: 0.5rem;
+  color: var(--terracotta);
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  font-family: inherit;
+}
+.contact-form button {
+  align-self: start;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--dark);
+  color: var(--text-light);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  text-align: left;
+}
+.footer-col h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+}
+.footer-col p,
+.footer-col ul li {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-light);
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-col a {
+  color: var(--text-light);
+  transition: color 0.3s ease;
+}
+.footer-col a:hover,
+.footer-col a:focus {
+  color: var(--accent);
+}
+.socials a {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  transition: color 0.3s ease;
+}
+.socials a:hover,
+.socials a:focus {
+  color: var(--accent);
+}
+.copyright {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Animation reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky CTA button */
+#sticky-cta {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 200;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  background-color: var(--accent);
+  color: var(--dark);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#sticky-cta.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#sticky-cta:hover,
+#sticky-cta:focus {
+  background-color: var(--terracotta);
+  color: var(--light);
+}
+
+/* Responsivité */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .about-flex {
+    flex-direction: column;
+  }
+}

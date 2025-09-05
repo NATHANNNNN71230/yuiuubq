@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Montplaisir – Vitrine Premium</title>
+  <!-- Polices Google : typographies originales pour un style distinctif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Lora:wght@400;700&family=Raleway:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome pour quelques pictogrammes -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-dxFHy9+V1VDZnRoaZqbOE3KIrWnPd2o0D+qS8p2xVsIR5PztPmhuVoQmCzuUzhE5aR+KtDE/qGAZOwK3DOUxOQ=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barre de navigation fixe -->
+  <header id="top" class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand">Café Montplaisir</a>
+      <nav class="site-nav" id="main-nav">
+        <a href="#menu">Menu</a>
+        <a href="#deal">Offre</a>
+        <a href="#about">À propos</a>
+        <a href="#history">Notre Histoire</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#hours">Horaires</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn nav-btn">Réserver</a>
+    </div>
+  </header>
+
+  <!-- Section héro avec motif tourbillonnant -->
+  <section class="hero swirl-hero" id="hero">
+    <div class="hero-content">
+      <span class="subtitle">Maison de café artisanal</span>
+      <h1>L’art du café au cœur de Lyon</h1>
+      <p>Plongez dans notre univers chaleureux où chaque grain raconte une histoire.</p>
+      <a href="#menu" class="btn hero-cta large">Explorer le menu</a>
+    </div>
+  </section>
+
+  <!-- Menu interactif -->
+  <section class="menu-section" id="menu">
+    <div class="container section-wrapper">
+      <h2 class="section-title">Notre menu</h2>
+      <p class="section-text">Découvrez nos spécialités chaudes, glacées et sucrées. Utilisez les filtres pour trouver votre bonheur.</p>
+      <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">Tout</button>
+        <button class="filter-btn" data-filter="chaud">Boissons chaudes</button>
+        <button class="filter-btn" data-filter="froid">Boissons froides</button>
+        <button class="filter-btn" data-filter="dessert">Desserts</button>
+      </div>
+      <div class="menu-grid">
+        <!-- Carte menu: chaque carte porte une catégorie via l’attribut data-category -->
+        <div class="menu-card reveal" data-category="chaud">
+          <img src="images/espresso.jpg" alt="Espresso pur" />
+          <div class="menu-card-body">
+            <h3>Espresso Pur</h3>
+            <p>Un café court intense aux arômes profonds et une crema délicate.</p>
+            <span class="price">2,50 €</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-category="froid">
+          <img src="images/iced.jpg" alt="Café glacé" />
+          <div class="menu-card-body">
+            <h3>Café Glacé</h3>
+            <p>Café filtré à froid, doux et rafraîchissant, idéal pour l’été.</p>
+            <span class="price">3,20 €</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-category="chaud">
+          <img src="images/cappuccino.jpg" alt="Cappuccino" />
+          <div class="menu-card-body">
+            <h3>Cappuccino Crémeux</h3>
+            <p>Mousse de lait onctueuse et espresso aromatique pour une alliance parfaite.</p>
+            <span class="price">3,00 €</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-category="dessert">
+          <img src="images/croissant.jpg" alt="Croissant" />
+          <div class="menu-card-body">
+            <h3>Viennoiseries</h3>
+            <p>Croissants et pains au chocolat frais, sortis du four chaque matin.</p>
+            <span class="price">1,60 €</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-category="dessert">
+          <img src="images/beans.jpg" alt="Gâteau café" />
+          <div class="menu-card-body">
+            <h3>Brownie au café</h3>
+            <p>Un brownie riche relevé d’une pointe d’espresso, pour les gourmands.</p>
+            <span class="price">3,50 €</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-category="froid">
+          <img src="images/beans.jpg" alt="Frappé" />
+          <div class="menu-card-body">
+            <h3>Frappé vanille</h3>
+            <p>Milkshake glacé avec crème chantilly et sirop de vanille biologique.</p>
+            <span class="price">3,80 €</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offre du jour & Newsletter -->
+  <section class="deal-news" id="deal">
+    <div class="container section-wrapper">
+      <div class="deal-box reveal">
+        <h2>Offre du jour</h2>
+        <p>Une viennoiserie fraîche et un café pour&nbsp;<strong>5 €</strong>.</p>
+        <img src="images/croissant.jpg" alt="Croissant et café" />
+        <a href="#contact" class="btn">Je réserve</a>
+      </div>
+      <div class="newsletter-box reveal">
+        <h2>Newsletter</h2>
+        <p>Recevez nos nouveautés et offres exclusives.</p>
+        <form action="#" method="post" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');">
+          <input type="email" placeholder="Votre e‑mail" required />
+          <button type="submit" class="btn">S’abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section class="about" id="about">
+    <div class="container section-wrapper about-flex">
+      <div class="about-text reveal">
+        <h2>À propos</h2>
+        <p>Au Café Montplaisir, nous privilégions les produits locaux et de saison pour offrir à nos visiteurs une expérience gustative authentique. Notre équipe passionnée de baristas et de chefs concocte chaque jour des boissons et des plats qui éveillent les sens et réchauffent les cœurs.</p>
+        <p>Installez‑vous, savourez un cappuccino, partagez un dessert et laissez‑vous envelopper par l’ambiance conviviale de notre bistrot de quartier.</p>
+      </div>
+      <div class="about-image reveal">
+        <img src="images/hero.jpg" alt="Ambiance du café" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Histoire du café -->
+  <section class="history" id="history">
+    <div class="container section-wrapper">
+      <h2 class="section-title">Notre histoire</h2>
+      <p class="section-text">Depuis nos débuts modestes jusqu’à aujourd’hui, découvrez les moments qui ont marqué la vie de Café Montplaisir.</p>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <div class="timeline-content">
+            <h3>2018 – Ouverture</h3>
+            <p>Nous avons ouvert nos portes avec la volonté de proposer une expérience café unique, en privilégiant les produits locaux et de saison.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="timeline-content">
+            <h3>2021 – Croissance durable</h3>
+            <p>Introduction de cafés biologiques et lancement de notre programme de réduction des déchets, avec un partenariat avec des fermes locales.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="timeline-content">
+            <h3>2024 – Reconnaissance</h3>
+            <p>Élu “meilleur bistrot de quartier” de Lyon, nous poursuivons notre mission : être un lieu de partage, d’authenticité et de découvertes gustatives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section class="gallery" id="gallery">
+    <div class="container section-wrapper">
+      <h2 class="section-title">Galerie</h2>
+      <p class="section-text">Découvrez en images l’atmosphère chaleureuse et nos délices du quotidien.</p>
+      <div class="gallery-grid">
+        <div class="reveal"><img src="images/cappuccino.jpg" alt="Cappuccino" /></div>
+        <div class="reveal"><img src="images/espresso.jpg" alt="Espresso" /></div>
+        <div class="reveal"><img src="images/iced.jpg" alt="Café glacé" /></div>
+        <div class="reveal"><img src="images/croissant.jpg" alt="Croissant" /></div>
+        <div class="reveal"><img src="images/beans.jpg" alt="Grains de café" /></div>
+        <div class="reveal"><img src="images/hero.jpg" alt="Barista" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horaires & Réservations -->
+  <section class="hours" id="hours">
+    <div class="container section-wrapper">
+      <h2 class="section-title">Horaires</h2>
+      <p class="section-text">Nos horaires d’ouverture pour mieux vous accueillir.</p>
+      <table class="hours-table reveal">
+        <thead>
+          <tr><th>Jour</th><th>Ouverture</th><th>Fermeture</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lundi</td><td>08:00</td><td>22:00</td></tr>
+          <tr><td>Mardi</td><td>08:00</td><td>22:00</td></tr>
+          <tr><td>Mercredi</td><td>08:00</td><td>22:00</td></tr>
+          <tr><td>Jeudi</td><td>08:00</td><td>22:00</td></tr>
+          <tr><td>Vendredi</td><td>08:00</td><td>23:00</td></tr>
+          <tr><td>Samedi</td><td>09:00</td><td>23:00</td></tr>
+          <tr><td>Dimanche</td><td>09:00</td><td>17:00</td></tr>
+        </tbody>
+      </table>
+      <a href="#contact" class="btn reveal">Réserver une table</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container section-wrapper contact-grid">
+      <div class="contact-info reveal">
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot"></i> 12 rue du Bonheur, 69000 Lyon</p>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:+33412345678">04 12 34 56 78</a></p>
+        <p><i class="fa-solid fa-envelope"></i> <a href="mailto:bonjour@cafemontplaisir.fr">bonjour@cafemontplaisir.fr</a></p>
+      </div>
+      <form class="contact-form reveal" action="#" method="post" onsubmit="event.preventDefault(); alert('Votre message a été envoyé !');">
+        <label for="name">Nom</label>
+        <input type="text" id="name" name="name" required />
+        <label for="email">E‑mail</label>
+        <input type="email" id="email" name="email" required />
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <!-- Honeypot invisible pour l’anti‑spam -->
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="btn">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Café Montplaisir</h3>
+        <p>Le repaire des passionnés de café.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Nos boissons</h3>
+        <ul>
+          <li><a href="#drinks">Espresso</a></li>
+          <li><a href="#drinks">Cafés glacés</a></li>
+          <li><a href="#drinks">Cappuccinos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Horaires</h3>
+        <ul>
+          <li>Lun–Ven : 8h–22h</li>
+          <li>Samedi : 9h–23h</li>
+          <li>Dimanche : 9h–17h</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Suivez‑nous</h3>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Café Montplaisir. Tous droits réservés.</p>
+  </footer>
+
+  <!-- Script pour effet nav collant et surlignage -->
+  <script src="main.js"></script>
+
+  <!-- Bouton d’appel à l’action collant (sticky) -->
+  <a href="#contact" id="sticky-cta" class="btn">Réserver</a>
+</body>
+</html>
